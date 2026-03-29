@@ -1,0 +1,105 @@
+<app-header></app-header>
+
+<div class="container">
+
+  <!-- Stepper -->
+  <mat-horizontal-stepper [selectedIndex]="1" class="stepper">
+    <mat-step label="Upload Document"></mat-step>
+    <mat-step label="Add Participants"></mat-step>
+    <mat-step label="Manage Signature"></mat-step>
+    <mat-step label="Review & Send"></mat-step>
+  </mat-horizontal-stepper>
+
+  <!-- Signature Order Toggle -->
+  <div class="signature-order">
+    <mat-slide-toggle>Set signature order</mat-slide-toggle>
+  </div>
+
+  <!-- Participants Card -->
+  <mat-card class="participants-card">
+
+    <!-- Header -->
+    <div class="card-header">
+
+      <button mat-icon-button color="primary" (click)="addParticipant()">
+        <mat-icon>add_circle</mat-icon>
+      </button>
+
+      <span class="title">Add Participants</span>
+
+      <span class="spacer"></span>
+
+      <button mat-raised-button color="primary" (click)="next()">
+        Next
+      </button>
+
+    </div>
+
+    <!-- Table Header -->
+   <div class="table-header">
+
+  <div>Name</div>
+
+  <div>Email</div>
+
+  <div>Action Required</div>
+
+  <div>Reminders</div>
+
+  <div></div>
+
+</div>
+
+    <!-- FORM START -->
+    <form [formGroup]="form">
+
+      <div formArrayName="participants">
+
+      <div
+  class="row"
+  *ngFor="let p of participants.controls; let i = index"
+  [formGroupName]="i"
+>
+
+  <!-- NAME -->
+  <mat-form-field appearance="outline">
+    <input matInput formControlName="name" placeholder="Name">
+  </mat-form-field>
+
+  <!-- EMAIL -->
+  <mat-form-field appearance="outline">
+    <input matInput formControlName="email" placeholder="Email">
+  </mat-form-field>
+
+  <!-- ACTION -->
+  <mat-form-field appearance="outline">
+    <mat-select formControlName="action">
+      <mat-option value="e-Signature">e-Signature</mat-option>
+      <mat-option value="View Only">View Only</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- REMINDER -->
+  <mat-form-field appearance="outline">
+    <mat-select formControlName="reminder">
+      <mat-option value="Set Reminders">Set Reminders</mat-option>
+      <mat-option value="Daily">Daily</mat-option>
+      <mat-option value="Weekly">Weekly</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- DELETE -->
+  <button mat-icon-button color="warn" (click)="removeParticipant(i)">
+    <mat-icon>delete</mat-icon>
+  </button>
+
+</div>
+
+      </div>
+
+    </form>
+    <!-- FORM END -->
+
+  </mat-card>
+
+</div>

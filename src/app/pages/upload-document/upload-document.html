@@ -1,0 +1,52 @@
+<app-header></app-header>
+
+<div class="container">
+
+  <!-- Stepper -->
+  <mat-horizontal-stepper [selectedIndex]="0" class="stepper">
+    <mat-step label="Upload Document"></mat-step>
+    <mat-step label="Add Participants"></mat-step>
+    <mat-step label="Manage Signature"></mat-step>
+    <mat-step label="Review & Send"></mat-step>
+  </mat-horizontal-stepper>
+
+  <mat-card class="upload-card">
+
+    <div class="upload-area"
+         (click)="fileInput.click()"
+         (dragover)="$event.preventDefault()"
+         (drop)="onDrop($event)">
+
+      <mat-icon>cloud_upload</mat-icon>
+
+      <h3>Drag & Drop your PDF here</h3>
+
+      <p>or click to browse</p>
+
+      <input
+        type="file"
+        #fileInput
+        
+        hidden
+        accept="application/pdf"
+        (change)="onFileSelected($event)"
+      />
+
+    </div>
+
+    <div *ngIf="fileName" class="file-info">
+      Selected File: {{fileName}}
+    </div>
+
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="!file"
+      (click)="next()"
+    >
+      Next
+    </button>
+
+  </mat-card>
+
+</div>

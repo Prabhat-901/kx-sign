@@ -1,0 +1,55 @@
+<app-header></app-header>
+
+<div class="main-container">
+  <mat-horizontal-stepper [selectedIndex]="2">
+    <mat-step label="Upload"></mat-step>
+    <mat-step label="Participants"></mat-step>
+    <mat-step label="Manage Signature"></mat-step>
+    <mat-step label="Review & Send"></mat-step>
+  </mat-horizontal-stepper>
+
+  <div class="editor-layout">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h3>Participants</h3>
+        <p>Drag a signer to the document</p>
+      </div>
+      <div class="participant-list">
+        <div 
+          class="participant-card" 
+          *ngFor="let p of participants" 
+          draggable="true" 
+          (dragstart)="dragStart($event, p)"
+        >
+          <div class="avatar">{{p.name[0]}}</div>
+          <div class="info">
+            <span class="name">{{p.name}}</span>
+            <span class="email">{{p.email}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewer-container">
+      <div class="pdf-stage" (dragover)="allowDrop($event)" (drop)="drop($event)">
+<ngx-extended-pdf-viewer
+  [src]="pdfUrl"
+  [zoom]="'100%'"
+  [textLayer]="false"
+  [showBorders]="true"
+  [enableDragAndDrop]="false"
+  [scrollMode]="0" 
+  [spread]="'off'"
+  (pageRendered)="onPageRendered($event)">
+</ngx-extended-pdf-viewer>
+        
+        </div>
+
+      <div class="action-bar">
+        <button mat-raised-button color="primary" class="btn-send" (click)="sendForSignature()">
+          Send For Signature
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

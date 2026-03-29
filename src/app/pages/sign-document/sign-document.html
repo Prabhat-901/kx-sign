@@ -1,0 +1,19 @@
+<div class="signer-wrapper">
+  <div class="header">
+    <span>Please Review & Sign</span>
+    <button (click)="downloadPDF()">Download Signed PDF</button>
+  </div>
+
+  <div class="viewer-container">
+<ngx-extended-pdf-viewer
+  [src]="pdfUrl"
+  [zoom]="'100%'"
+  [textLayer]="false"
+  [showBorders]="true"
+  [enableDragAndDrop]="false"
+  [scrollMode]="0" 
+  [spread]="'off'"
+  (pageRendered)="onPageRendered($event)">
+</ngx-extended-pdf-viewer>
+  </div>
+</div>

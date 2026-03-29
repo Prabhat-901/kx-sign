@@ -1,0 +1,65 @@
+<app-header></app-header>
+
+<div class="container">
+
+  <!-- Stepper -->
+  <mat-horizontal-stepper [selectedIndex]="3" class="stepper">
+    <mat-step label="Upload Document"></mat-step>
+    <mat-step label="Add Participants"></mat-step>
+    <mat-step label="Manage Signature"></mat-step>
+    <mat-step label="Review & Send"></mat-step>
+  </mat-horizontal-stepper>
+
+  <mat-card class="review-card">
+
+    <h2>Review Document</h2>
+
+    <p><b>Participants:</b> {{participants.length}}</p>
+    <p><b>Signature Fields:</b> {{fields.length}}</p>
+
+    <!-- PARTICIPANT LIST -->
+    <div class="participant-list">
+
+      <h3>Participants</h3>
+
+      <div *ngFor="let p of participants">
+        • {{p.name || p.email}}
+      </div>
+
+    </div>
+
+    <!-- PDF PREVIEW -->
+
+   <div class="pdf-preview">
+
+<ngx-extended-pdf-viewer
+*ngIf="pdfUrl"
+[src]="pdfUrl"
+height="700px"
+[zoom]="1">
+</ngx-extended-pdf-viewer>
+
+<div
+*ngFor="let f of fields"
+class="signature-box"
+[style.left.px]="f.x"
+[style.top.px]="f.y"
+>
+
+<img
+*ngIf="f.signature"
+[src]="f.signature"
+class="review-sign"
+/>
+
+</div>
+
+</div>
+
+    <button mat-raised-button color="primary" (click)="send()">
+      Send for Signature
+    </button>
+
+  </mat-card>
+
+</div>

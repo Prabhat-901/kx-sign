@@ -1,0 +1,25 @@
+.review-card{
+  padding:30px;
+}
+
+.pdf-preview{
+  position:relative;
+  margin-top:20px;
+}
+
+.signature-box{
+  position:absolute;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #007bff;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.review-sign{
+  width: 150px;
+  height: 60px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}

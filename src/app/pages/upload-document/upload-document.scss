@@ -1,0 +1,27 @@
+.container {
+  padding: 30px;
+}
+
+.upload-card {
+  margin-top: 30px;
+  padding: 40px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.upload-area {
+  border: 2px dashed #673ab7;
+  padding: 50px;
+  cursor: pointer;
+  border-radius: 12px;
+  margin-bottom: 20px;
+
+  mat-icon {
+    font-size: 48px;
+    color: #673ab7;
+  }
+}
+
+.file-info {
+  margin-bottom: 20px;
+}

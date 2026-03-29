@@ -1,0 +1,34 @@
+@use '@angular/material' as mat;
+
+/* Include Material core styles */
+@include mat.core();
+
+/* Define color palettes */
+$primary: mat.m2-define-palette(mat.$m2-deep-purple-palette);
+$accent: mat.m2-define-palette(mat.$m2-purple-palette);
+
+/* Create theme */
+$theme: mat.m2-define-light-theme((
+  color: (
+    primary: $primary,
+    accent: $accent
+  )
+));
+
+/* Apply theme */
+@include mat.all-component-themes($theme);
+
+/* Global styles */
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #f5f6fa;
+}
+
+.container {
+  padding: 30px 60px;
+}
+
+.stepper {
+  margin-bottom: 25px;
+}

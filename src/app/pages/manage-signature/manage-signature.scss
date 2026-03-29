@@ -1,0 +1,177 @@
+/* 1. THE MOST CRITICAL FIX: Anchor the boxes to the actual PDF pages */
+::ng-deep {
+  .pdfViewer .page {
+    position: relative !important; 
+    overflow: visible !important; 
+    margin: 15px auto !important;
+    background-color: white !important;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+    display: block !important;
+    transform-origin: 0 0 !important;
+    box-sizing: content-box !important;
+  }
+
+  /* Layer fix to ensure boxes are clickable over the text */
+  .textLayer, .annotationLayer {
+    z-index: 1 !important;
+  }
+}
+
+/* 2. INJECTED SIGNATURE BOX STYLES (Matches your screenshots) */
+::ng-deep .signature-box-internal {
+  position: absolute;
+  width: 160px;   /* Keep this identical to Sign page */
+  height: 85px;   /* Keep this identical to Sign page */
+  background: white;
+  border: 2px solid #3f51b5;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 2000 !important;
+  pointer-events: auto;
+  user-select: none;
+  cursor: move;
+
+  .box-header {
+    background: #3f51b5;
+    color: white;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .box-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3f51b5;
+    font-weight: 800;
+  }
+}
+
+/* 3. Layout Containers */
+.viewer-container {
+  flex: 1;
+  position: relative;
+  background: #525659;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* 3. LAYOUT & SIDEBAR STYLES */
+.main-container {
+  background: #f1f3f4;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-layout {
+  display: flex;
+  flex: 1;
+  padding: 15px;
+  gap: 15px;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 280px;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+
+  .sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    h3 { margin: 0; font-size: 16px; color: #333; }
+    p { margin: 5px 0 0; font-size: 11px; color: #888; }
+  }
+
+  .participant-list {
+    padding: 15px;
+    overflow-y: auto;
+  }
+
+  .participant-card {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    cursor: grab;
+    transition: all 0.2s;
+
+    &:hover { background: #eef2ff; border-color: #3f51b5; }
+
+    .avatar {
+      width: 35px; height: 35px; background: #3f51b5; color: white;
+      border-radius: 50%; display: flex; align-items: center; 
+      justify-content: center; margin-right: 12px; font-weight: bold;
+    }
+    .info {
+      display: flex; flex-direction: column;
+      .name { font-size: 13px; font-weight: 600; color: #333; }
+      .email { font-size: 11px; color: #777; }
+    }
+  }
+}
+
+.viewer-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #525659;
+  border-radius: 8px;
+  position: relative;
+}
+
+.pdf-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.action-bar {
+  padding: 15px 25px;
+  background: white;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #ddd;
+  justify-content: flex-end;
+  .btn-send { font-weight: bold; background: #3f51b5 !important; color: white; }
+}
+
+/* Add this to BOTH manage-signature.scss and sign-document.scss */
+::ng-deep {
+  /* Force the viewer to align to the top-left */
+  .pdfViewer {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important; 
+    width: 100% !important;
+  }
+
+  /* Make the white paper the absolute anchor */
+  .pdfViewer .page {
+    position: relative !important;
+    /* Use a fixed margin so the page doesn't move when the window resizes */
+    margin: 20px 0 20px 20px !important; 
+    left: 0 !important;
+    display: block !important;
+    transform-origin: 0 0 !important;
+    background-color: white !important;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+
+  /* Prevent text selection from blocking your signature boxes */
+  .textLayer, .annotationLayer {
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+}
